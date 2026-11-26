@@ -1,0 +1,9 @@
+
+.lumi-art{width:100%;height:100%;overflow:visible;transform-origin:center 65%;animation:lumi-breathe 3s ease-in-out infinite}
+.lumi-art .marm{transform-box:fill-box;transform-origin:top center}.lumi-art .marm.r{animation:lumi-wave 3.5s ease-in-out infinite}
+.lumi-art.mood-thinking{animation:lumi-think 3s ease-in-out infinite}.lumi-art.mood-celebrating{animation:lumi-jump 1.2s ease-in-out infinite}
+.lumi-art.mood-calm .marm,.lumi-art.mood-sleeping .marm{animation:none}
+.lumi-wiggle .lumi-art{animation:lumi-wiggle .5s ease-in-out}
+@keyframes lumi-breathe{50%{transform:scale(1.03)}}@keyframes lumi-wave{40%,60%{transform:rotate(-14deg)}}@keyframes lumi-think{50%{transform:rotate(5deg)}}@keyframes lumi-jump{40%{transform:translateY(-8px)}60%{transform:scale(1.03,.97)}}@keyframes lumi-wiggle{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+.lumi-confetti{position:fixed;pointer-events:none;inset:0;z-index:1000;overflow:hidden}.lumi-confetti i{position:absolute;top:-20px;width:8px;height:12px;animation:lumi-fall 1.4s ease-in forwards}@keyframes lumi-fall{to{transform:translateY(100vh) rotate(480deg)}}
+@media(prefers-reduced-motion:reduce){.lumi-art,.lumi-art *,.lumi-confetti i{animation:none!important;transition:none!important}.lumi-confetti{display:none}}

@@ -1,0 +1,18 @@
+.sleep-path-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.sleep-path-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 14px;
+  border: 1px solid #17123d;
+  border-radius: 999px;
+  background: #fff;
+  color: #17123d;
+  text-decoration: none;
+}
+.sleep-path-nav a:is(:hover,:focus-visible) { background: #fff0ae; }

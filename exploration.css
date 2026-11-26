@@ -1,0 +1,51 @@
+* { box-sizing: border-box; }
+.exploration-page {
+  min-height: 100svh;
+  margin: 0;
+  background: linear-gradient(#edf7ff, #fff 55%);
+  color: #19143e;
+  font: 500 1rem/1.4 Fredoka,sans-serif;
+}
+.world-exploration { background: linear-gradient(#d7edff,#edf7ff); }
+.exploration-main { width: min(100% - 28px, 960px); margin: 0 auto; padding: 24px 0 58px; }
+.exploration-heading { max-width: 750px; text-align: center; margin: 0 auto 20px; }
+.exploration-heading h1 { margin: 16px 0 6px; font-size: clamp(2rem,6vw,4rem); line-height: 1.04; }
+.exploration-heading p { margin: 10px 0; font-size: clamp(1rem,3vw,1.35rem); }
+.explore-back { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; }
+.pilule-board,.world-map { position: relative; }
+.pilule-board img,.world-map img { display: block; width: 100%; height: auto; border-radius: clamp(12px,3vw,24px); }
+.pilule-board a,.world-map a { position: absolute; border-radius: 18px; }
+.pilule-board a:is(:hover,:focus-visible),.world-map a:is(:hover,:focus-visible) { outline: 3px solid #164bb4; outline-offset: 2px; }
+.pilule-board a { top: 54%; height: 29%; width: 23%; }
+.pilule-blue { left: 16%; }
+.pilule-red { right: 16%; }
+.map-sleep { inset: 3% 3% auto; width: 94%; height: 37%; }
+.map-mental,.map-routine,.map-nutrition,.map-power { width: 46%; height: 28%; }
+.map-mental,.map-nutrition { left: 3%; }
+.map-routine,.map-power { left: 51%; }
+.map-mental,.map-routine { top: 42%; }
+.map-nutrition,.map-power { top: 71%; }
+.explore-actions,.world-shortcuts { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.explore-link,.world-shortcuts a {
+  display: inline-grid;
+  place-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 2px solid #194386;
+  border-radius: 14px;
+  background: #fff;
+  color: #173867;
+  font-weight: 650;
+  text-decoration: none;
+  text-align: center;
+}
+.explore-link.blue-link { background: #2368d9; color: #fff; }
+.world-shortcuts { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: clamp(4px,1vw,10px); }
+.world-shortcuts a { padding: 6px 2px; font-size: clamp(.69rem,2.5vw,1.05rem); }
+.world-shortcuts a strong { font-size: 1.45em; }
+.world-shortcuts a:hover,.explore-link:not(.blue-link):hover { background: #cde8ff; }
+.world-shortcuts a:focus-visible,.explore-link:focus-visible { outline: 3px solid #164bb4; outline-offset: 3px; }
+
+.pill-exploration { background: #fff; }
+.pill-exploration .exploration-main { padding-top: 0; }
+.pill-exploration .pilule-board img { border-radius: 0; }

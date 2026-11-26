@@ -1,0 +1,41 @@
+.lumi-dots {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  margin-inline: auto;
+  color: #931e62;
+}
+.lumi-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 20px;
+  background: currentColor;
+  opacity: .28;
+}
+.lumi-dots .current { width: 23px; opacity: 1; }
+[data-dark] .lumi-dots { color: #f6a7dc; }
+.lumi-dialogue-controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.lumi-dialogue-controls[hidden] { display: none; }
+.lumi-dialogue-controls button {
+  min-height: 44px;
+  padding: 8px clamp(9px,3vw,20px);
+  border: 1.5px solid #493260;
+  border-radius: 99px;
+  color: #25143f;
+  background: #fff7ff;
+  font: 650 .96rem/1.15 Fredoka,system-ui,sans-serif;
+}
+.lumi-dialogue-controls .lumi-next {
+  min-width: min(42%, 164px);
+  background: linear-gradient(104deg,#ffadbc,#ffe181,#a5e7dc,#bcd0ff,#e5b7fa);
+}
+.lumi-dialogue-controls button:hover { filter: brightness(1.06); }
+@media (prefers-reduced-motion: no-preference) {
+  .lumi-word { animation: lumi-word-in 90ms ease-out var(--word-delay) both; }
+  @keyframes lumi-word-in { from { opacity: 0; } to { opacity: 1; } }
+}

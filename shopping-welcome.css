@@ -1,0 +1,11 @@
+.shopping-welcome{position:relative;width:100%;max-width:1448px;margin:0 auto 50px;line-height:0;isolation:isolate}
+.shopping-welcome img{width:100%;height:auto;display:block}
+.shopping-welcome a{position:absolute;display:block;border-radius:28px;transition:transform .2s,box-shadow .2s}
+.shopping-welcome-brand{left:2%;top:2%;width:28%;height:13%}
+.shopping-welcome-link{top:58.8%;width:32.2%;height:21.4%}
+.welcome-learn{left:1.1%}.welcome-equip{left:34%}.welcome-boost{left:66.8%}
+.shopping-welcome-link:hover{transform:translateY(-5px);box-shadow:0 10px 24px #10134350,inset 0 0 0 3px #fff8ef}
+.shopping-welcome a:focus-visible{outline:4px solid #ff4b9e;outline-offset:4px}
+#shopping-selection{scroll-margin-top:25px;outline:none}
+@media(max-width:600px){.shopping-welcome{margin-bottom:28px}.shopping-welcome a{border-radius:12px}}
+@media(prefers-reduced-motion:reduce){.shopping-welcome a{transition:none}.shopping-welcome-link:hover{transform:none}}

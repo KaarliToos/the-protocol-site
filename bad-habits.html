@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
+    <title>Bad Habits Snow</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'Marker Felt', 'Brush Script MT', cursive, sans-serif;
+            background: black;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .start-button {
+            background: linear-gradient(135deg, #e5525f, #d93e4c);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 8px 20px rgba(229, 82, 95, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Comic Sans MS', 'Marker Felt', 'Brush Script MT', cursive, sans-serif;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .start-button::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 2s infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+            50% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+        }
+
+        .start-button:hover {
+            background: linear-gradient(135deg, #d93e4c, #c52d3a);
+            box-shadow: 0 12px 30px rgba(229, 82, 95, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .habit {
+            position: absolute;
+            color: white;
+            padding: 10px 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: 2px solid white;
+            border-radius: 25px;
+            background: transparent;
+            animation: fall linear;
+            box-shadow: 0 0 15px rgba(255,255,255,0.3);
+            font-family: 'Comic Sans MS', 'Marker Felt', 'Brush Script MT', cursive, sans-serif;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            letter-spacing: 1px;
+        }
+
+        @keyframes fall {
+            from {
+                transform: translateY(-50px);
+            }
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        .ground {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1000px;
+            height: 0;
+            background: rgba(255,255,255,0.05);
+            transition: height 0.3s ease;
+            overflow: visible;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-end;
+            justify-content: center;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .accumulated-habit {
+            color: white;
+            padding: 8px 12px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            margin: 2px;
+            border: 1px solid white;
+            border-radius: 18px;
+            background: transparent;
+            animation: glow 0.5s ease-out;
+            box-shadow: 0 0 10px rgba(255,255,255,0.2);
+            font-family: 'Comic Sans MS', 'Marker Felt', 'Brush Script MT', cursive, sans-serif;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes glow {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+                box-shadow: 0 0 5px rgba(255,255,255,0.1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.1);
+                box-shadow: 0 0 20px rgba(255,255,255,0.6);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                box-shadow: 0 0 10px rgba(255,255,255,0.2);
+            }
+        }
+    </style>
+<link rel="stylesheet" href="protocol-header.css?v=aventure-3">
+  <script src="protocol-brand.js?v=flottant-1" defer></script>
+  <script src="hungarian.js?v=commun-3" defer></script>
+  <script src="preferences.js?v=aventure-3" defer></script>
+  <script src="site-navigation.js?v=aventure-3" defer></script>
+</head>
+<body>
+    <button class="start-button" onclick="startSnowing()">🌨️ START 🌨️</button>
+    <div class="ground" id="ground"></div>
+
+    <script>
+        const badHabits = [
+            "⏰ Snoozing alarms", "🛌 Staying in bed too long", "😴 Oversleeping daily",
+            "🌙 Sleeping too late", "📱 Using phone in bed", "☕ Coffee too late",
+            "🍔 Junk food addiction", "🍟 Late-night snacking", "🍩 Sugar overload",
+            "🍕 Overeating", "🍫 Chocolate bingeing", "🍬 Daily candy",
+            "🥤 Soda addiction", "🍰 Cake cravings", "🍪 Cookie binges",
+            "🧁 Cupcake obsession", "🍭 Lollipop habit", "🍯 Honey overuse",
+            "🥧 Pie addiction", "🍨 Ice cream binges", "🎂 Birthday cake every day",
+            "🍮 Pudding addiction", "🧇 Syrup overload", "🥞 Pancake sugar rush",
+            "☕ Sugar in everything", "🍵 Sweet tea addiction", "🧋 Bubble tea daily",
+            "🥤 Energy drink sugar", "🧃 Juice box habit", "🍊 Fruit juice excess",
+            "📱 Phone addiction", "📲 Endless scrolling", "📺 Binge-watching",
+            "🎮 Gaming addiction", "💻 Too much screen time", "🔔 Checking notifications",
+            "🚬 Smoking", "🍷 Daily drinking", "☕ Coffee dependency",
+            "💸 Overspending", "🛒 Impulse buying", "⏳ Procrastination",
+            "💤 Wasting time", "⌛ Chronic lateness", "🪑 Sitting too long",
+            "🥱 Skipping exercise", "😡 Anger outbursts", "🙄 Constant complaining",
+            "😬 Nail biting", "😔 Negative self-talk", "🖕 Being rude",
+            "🧠 Overthinking everything", "😰 Chronic stress", "💔 Toxic relationships",
+            "📱 Phubbing", "🙊 Poor communication", "💸 Money stress",
+            "🛍️ Retail therapy", "📺 Background TV noise", "🍿 Mindless snacking",
+            "📧 Email addiction", "🔄 Checking social media", "🤔 Second-guessing",
+            "🎯 Perfectionism", "⚡ Impatience", "🗂️ Disorganization",
+            "🍩 Donut runs", "🍫 Chocolate for breakfast", "🥤 Sports drink addiction",
+            "🍪 Midnight cookie raids", "🍰 Stress eating sweets", "🧁 Muffin mornings",
+            "🍭 Candy desk drawer", "🍯 Honey on everything", "🥧 Dessert first mentality"
+        ];
+
+        let isSnowing = false;
+        let accumulatedCount = 0;
+
+        function createHabit(habitText) {
+            const habit = document.createElement('div');
+            habit.className = 'habit';
+            habit.textContent = habitText;
+            habit.style.left = Math.random() * Math.max(0, window.innerWidth - 200) + 'px';
+            habit.style.animationDuration = '5s'; // Even slower fall: 5 seconds instead of 4
+            
+            document.body.appendChild(habit);
+            
+            setTimeout(() => {
+                if (habit.parentNode) {
+                    habit.parentNode.removeChild(habit);
+                    accumulateHabit(habitText);
+                }
+            }, 5000); // Adjusted to match 5s fall duration
+        }
+
+        function accumulateHabit(habitText) {
+            const ground = document.getElementById('ground');
+            const accumulatedHabit = document.createElement('div');
+            accumulatedHabit.className = 'accumulated-habit';
+            accumulatedHabit.textContent = habitText;
+            
+            ground.appendChild(accumulatedHabit);
+            accumulatedCount++;
+            
+            // Calculate height based on number of habits
+            const containerWidth = ground.offsetWidth;
+            const habitWidth = 150;
+            const habitsPerRow = Math.max(1, Math.floor(containerWidth / habitWidth));
+            const rows = Math.ceil(accumulatedCount / habitsPerRow);
+            const currentHeight = rows * 40 + 30;
+            ground.style.height = currentHeight + 'px';
+        }
+
+        function startSnowing() {
+            if (isSnowing) return;
+            
+            isSnowing = true;
+            document.querySelector('.start-button').style.display = 'none';
+            
+            // Drop all habits one by one (even slower)
+            badHabits.forEach((habit, index) => {
+                setTimeout(() => {
+                    createHabit(habit);
+                }, index * 600); // Slower: 600ms instead of 400ms
+            });
+            
+            // Show button again after all habits have fallen (adjusted timing)
+            setTimeout(() => {
+                document.querySelector('.start-button').style.display = 'block';
+                document.querySelector('.start-button').textContent = '🌨️ START 🌨️';
+                isSnowing = false;
+            }, badHabits.length * 600 + 5000);
+        }
+
+        function resetAnimation() {
+            document.querySelectorAll('.habit').forEach(habit => habit.remove());
+            document.getElementById('ground').innerHTML = '';
+            document.getElementById('ground').style.height = '0px';
+            accumulatedCount = 0;
+            isSnowing = false;
+            document.querySelector('.start-button').textContent = 'Drop Bad Habits! ❄️';
+            document.querySelector('.start-button').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

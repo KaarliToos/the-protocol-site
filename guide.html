@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Le guide THE PROTOCOL réunit les univers, les outils, les quiz et les repères pour comprendre tes résultats.">
+  <title>Le guide — THE PROTOCOL</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="guide-protocol.css">
+  
+  <script src="guide-protocol.js" defer></script>
+
+  <link rel="stylesheet" href="protocol-header.css?v=aventure-3">
+  <script src="protocol-brand.js?v=flottant-1" defer></script>
+  <script src="hungarian.js?v=commun-3" defer></script>
+  <script src="preferences.js?v=aventure-3" defer></script>
+  <script src="site-navigation.js?v=aventure-3" defer></script>
+</head>
+<body class="protocol-guide">
+  <header class="guide-header" data-protocol-brand>
+    <div class="guide-brand">
+      <a href="index.html"><span>THE</span> PROTOCOL</a>
+      <a class="guide-brand-cross" href="roue-x.html#profil" aria-label="× — Mon profil et ma Roue de Vie">×</a>
+    </div>
+    <nav aria-label="Sur cette page">
+      <a href="#parcours-sommeil">Quiz Sommeil</a>
+      <a href="#ressources">Toutes les ressources</a>
+    </nav>
+  </header>
+  <main class="guide-main">
+    <section class="guide-hero" aria-labelledby="guide-title">
+      <div>
+        <h1 id="guide-title">Le guide<br> THE PROTOCOL</h1>
+        <p>Retrouve les univers, les outils et les repères de Lumi au même endroit.</p>
+        <div class="guide-actions">
+          <a class="guide-button primary" href="#parcours-sommeil">Comprendre le Quiz Sommeil</a>
+          <a class="guide-button secondary" href="#ressources">Trouver une ressource</a>
+        </div>
+      </div>
+      <a class="guide-art" href="#parcours-sommeil" aria-label="Découvrir le parcours Sommeil">
+        <img src="assets/guide-protocol-nuit.png" alt="" width="422" height="247">
+      </a>
+    </section>
+
+    <section class="sleep-guide-section" id="parcours-sommeil" aria-labelledby="guide-sleep-title">
+      <div class="guide-section-heading">
+        <div>
+          <h2 id="guide-sleep-title">Le parcours complet du Quiz Sommeil</h2>
+          <p>Quatre réponses, puis un bilan expliqué en huit étapes.</p>
+        </div>
+        <a class="guide-button primary" href="sommeil-quiz-score.html">Faire le quiz →</a>
+      </div>
+      <ol class="guide-steps">
+        <li><h3>Introduction</h3><p>Découvre le parcours Sommeil avec Lumi.</p></li>
+        <li><h3>Les règles de Lumi</h3><p>Réponds selon tes nuits habituelles. Il n’y a pas de bonne ou de mauvaise réponse.</p></li>
+        <li><h3>Durée de sommeil</h3><p>Indique combien d’heures tu dors la plupart des nuits.</p></li>
+        <li><h3>Réveils nocturnes</h3><p>Choisis à quelle fréquence tu te réveilles pendant la nuit.</p></li>
+        <li><h3>Habitudes du soir</h3><p>Indique à quelle fréquence tu prends un moment calme avant le coucher.</p></li>
+        <li><h3>Énergie au réveil</h3><p>Décris comment tu te sens la plupart des matins.</p></li>
+        <li><h3>Analyse des réponses</h3><p>Lumi rassemble les quatre réponses avant d’ouvrir ton bilan.</p></li>
+        <li><h3>Résultat et pistes</h3><p>La note sur 10 est la moyenne des quatre sous-notes. Le bilan détaille chaque réponse et propose des pistes.</p></li>
+      </ol>
+      <details class="guide-storyboard">
+        <summary>Voir les huit étapes en images</summary>
+        <a href="assets/guide-parcours-quiz-sommeil.png">
+          <img src="assets/guide-quiz-apercu.jpg" width="1672" height="941" loading="lazy" decoding="async" alt="Illustration des huit étapes, de l’introduction du Quiz Sommeil au bilan">
+          <span>Agrandir l’illustration</span>
+        </a>
+      </details>
+    </section>
+
+    <section class="guide-resources" id="ressources" aria-labelledby="guide-resource-title">
+      <div class="guide-section-heading">
+        <div><h2 id="guide-resource-title">Toutes les ressources</h2>
+          <p>Choisis un univers, retrouve tes réglages ou ouvre un outil.</p></div>
+        <div class="guide-search" hidden>
+          <label for="guide-search">Rechercher une ressource</label>
+          <input id="guide-search" type="search" placeholder="Ex. quiz, outils, profil">
+        </div>
+      </div>
+      <p id="guide-count" class="guide-count" aria-live="polite" hidden></p>
+      <div class="resource-grid">
+        <a class="resource-card" href="univers.html"><span aria-hidden="true">🗺️</span><div><h3>Les cinq univers</h3><p>La carte pour choisir ton prochain monde.</p></div></a>
+        <a class="resource-card" href="ocean-knowledge.html"><span aria-hidden="true">🌙</span><div><h3>Sommeil &amp; récupération</h3><p>Réveille Lumi et explore tes nuits.</p></div></a>
+        <a class="resource-card" href="sommeil-quiz-score.html"><span aria-hidden="true">📊</span><div><h3>Quiz Sommeil</h3><p>Quatre questions, ton score et son explication.</p></div></a>
+        <a class="resource-card" href="sommeil-decouvrir.html"><span aria-hidden="true">🔍</span><div><h3>Découvrir le sommeil</h3><p>Retrouve les étapes Découvrir, Quiz et Instructions.</p></div></a>
+        <a class="resource-card" href="nutrition.html"><span aria-hidden="true">🥗</span><div><h3>Santé &amp; nutrition</h3><p>Le monde de l’alimentation et de l’énergie.</p></div></a>
+        <a class="resource-card" href="performance.html"><span aria-hidden="true">💪</span><div><h3>Corps &amp; performance</h3><p>Le monde du mouvement et de la progression.</p></div></a>
+        <a class="resource-card" href="mental.html"><span aria-hidden="true">🧠</span><div><h3>Mental &amp; apprentissage</h3><p>Le monde de l’attention et de l’apprentissage.</p></div></a>
+        <a class="resource-card" href="routine.html"><span aria-hidden="true">⏱️</span><div><h3>Routine &amp; habitudes</h3><p>Le monde des petits gestes du quotidien.</p></div></a>
+        <a class="resource-card" href="toolbox.html"><span aria-hidden="true">🧰</span><div><h3>Boîte à outils</h3><p>Trouve un outil à essayer à ton rythme.</p></div></a>
+        <a class="resource-card" href="roue-x.html"><span aria-hidden="true">🌈</span><div><h3>Roue de vie</h3><p>Observe tes scores et ta maîtrise dans chaque monde.</p></div></a>
+        <a class="resource-card" href="roue-x.html#profil"><span aria-hidden="true">👤</span><div><h3>Profil et réglages</h3><p>Ton personnage, tes préférences et ton niveau.</p></div></a>
+        <a class="resource-card" href="roue-x.html#tableau"><span aria-hidden="true">✅</span><div><h3>Tableau et quêtes</h3><p>Tes actions du jour et ton journal.</p></div></a>
+        <a class="resource-card" href="roue-x.html#recompenses"><span aria-hidden="true">🎁</span><div><h3>Récompenses de Lumi</h3><p>XP, badges, Lumi Coins et déblocages.</p></div></a>
+        <a class="resource-card" href="bibliotheque.html"><span aria-hidden="true">📚</span><div><h3>Livre &amp; guide</h3><p>Accède à l’espace bibliothèque.</p></div></a>
+        <a class="resource-card" href="shop-domaines.html"><span aria-hidden="true">🛍️</span><div><h3>Shop</h3><p>Le calendrier, PILLZ et les cartes défis.</p></div></a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

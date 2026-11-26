@@ -1,0 +1,58 @@
+* { box-sizing: border-box; }
+.mission-calendar {
+  --cal-paper: #f9f3ff; --cal-ink: #251943; --cal-card: #fff; --cal-line: #c8b8df;
+  --cal-square: #f1eaff; --cal-complete: #ccf8de; --cal-check: #196b49;
+  margin: 0; min-height: 100svh; background: radial-gradient(circle at 84% 0%,#ffe9db,transparent 38rem),var(--cal-paper);
+  color: var(--cal-ink); font: 500 1rem/1.35 Fredoka,system-ui,sans-serif;
+}
+html[data-theme="dark"] .mission-calendar {
+  --cal-paper: #171225; --cal-ink: #f6eeff; --cal-card: #231a3a; --cal-line: #4f3a67;
+  --cal-square: #342750; --cal-complete: #24523f; --cal-check: #d9ffe7;
+  background: var(--cal-paper);
+}
+.calendar-game { width: min(1060px,calc(100% - 28px)); margin: 0 auto; padding: 10px 0 48px; }
+.calendar-game-intro { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 17px; }
+.calendar-game-intro h1 { margin: 0; font-size: clamp(2rem,6vw,4rem); letter-spacing: -.035em; line-height: 1; }
+.calendar-game-intro p { margin: 8px 0 0; }
+.calendar-mascot { flex: 0 0 clamp(65px,14vw,115px); }
+.calendar-mascot svg { display: block; width: 100%; }
+.calendar-game-layout { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 14px; align-items: start; }
+.calendar-side { display: grid; gap: 14px; }
+.calendar-panel { padding: clamp(12px,2.3vw,22px); border: 1px solid var(--cal-line); border-radius: 23px; background: var(--cal-card); }
+.calendar-panel h2 { margin: 0 0 12px; line-height: 1.08; }
+.calendar-toolbar,.calendar-summary { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.calendar-toolbar h2 { margin: 0; text-transform: capitalize; text-align: center; font-size: clamp(1.1rem,3vw,1.5rem); }
+.calendar-game button {
+  min-width: 42px; min-height: 42px; padding: 6px 12px; border: 1px solid var(--cal-line); border-radius: 13px;
+  background: var(--cal-square); color: var(--cal-ink); font: inherit; font-weight: 600; cursor: pointer;
+}
+.calendar-toolbar button { font-size: 1.4rem; }
+.calendar-weekdays,.calendar-grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: clamp(2px,1vw,8px); text-align: center; }
+.calendar-weekdays { margin-top: 16px; }
+.calendar-weekdays span { font-size: clamp(.7rem,2vw,.84rem); }
+.calendar-grid { margin: 7px 0 12px; padding: 0; list-style: none; }
+.calendar-grid li {
+  display: grid; place-content: center; justify-items: center; gap: 0; min-height: 36px; aspect-ratio: 1.12;
+  border: 1px solid transparent; border-radius: 11px; background: var(--cal-square);
+}
+.calendar-grid .calendar-blank { background: transparent; }
+.calendar-grid .calendar-complete { background: var(--cal-complete); color: var(--cal-check); }
+.calendar-grid span { font-size: .72em; line-height: 1; }
+.calendar-grid [aria-current="date"] { border-color: #ae55bb; box-shadow: inset 0 0 0 1px #ae55bb; font-weight: 700; }
+.calendar-summary p { margin: 0; font-weight: 600; text-align: right; }
+.calendar-panel label { display: block; }
+.calendar-panel input {
+  width: 100%; min-height: 44px; padding: 8px 10px; margin-block: 8px 10px;
+  color: var(--cal-ink); background: var(--cal-card); border: 1px solid var(--cal-line); border-radius: 10px; font: inherit;
+}
+.calendar-game .calendar-primary { background: #ffd865; border-color: #bc8617; color: #2a1a3f; }
+.calendar-status { margin: 10px 0 0; color: var(--cal-check); }
+.calendar-status:empty { margin: 0; }
+.calendar-rule-card ol { margin: 0 0 13px; padding-left: 1.35em; }
+.calendar-rule-card li + li { margin-top: 6px; }
+.calendar-rule-card a { color: inherit; text-underline-offset: 3px; font-weight: 650; }
+.calendar-game :focus-visible { outline: 3px solid #ae55bb; outline-offset: 2px; }
+@media(max-width:730px) { .calendar-game-layout { grid-template-columns: 1fr; } }
+.calendar-planned { background:color-mix(in srgb,var(--cal-square) 70%,#be8df2) !important; }
+.calendar-planned a { display:grid; place-items:center; min-height:36px; color:inherit; text-underline-offset:2px; }
+.calendar-plan-summary { margin:8px 0 0; font-size:.86rem; }

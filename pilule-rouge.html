@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>La pilule rouge — THE PROTOCOL</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="protocol-header.css?v=aventure-3">
+  <link rel="stylesheet" href="red-pill.css?v=flottant-1">
+  <script src="protocol-brand.js?v=flottant-1" defer></script><script src="hungarian.js?v=commun-3" defer></script><script src="preferences.js?v=aventure-3" defer></script>
+  <script src="lumi-character.js" defer></script>
+  <script src="site-navigation.js?v=aventure-3" defer></script>
+  <script src="red-pill.js" defer></script>
+</head>
+<body class="red-pill">
+  <canvas class="red-trail" aria-hidden="true"></canvas>
+  <main>
+    <section class="red-search" aria-label="Trouver Lumi">
+      <a class="red-cue" href="#dans-le-noir">Descends dans le noir <span aria-hidden="true">↓</span></a>
+      <div class="red-hideout" id="dans-le-noir">
+        <button class="red-lumi" type="button" aria-label="Révéler Lumi">
+          <span class="red-mascot" aria-hidden="true"></span>
+          <span>Tu m’as trouvée !</span>
+        </button>
+      </div>
+    </section>
+    <section class="red-meeting" hidden>
+      <div class="red-mascot" aria-hidden="true"></div>
+      <div class="red-speech">
+        <p class="red-kicker">Welcome, welcome you.</p>
+        <h1 tabindex="-1">Welcome, Player One.</h1>
+        <p><strong>Bienvenue à toi. Tu as fait le bon choix !</strong></p>
+        <p>Je suis Lumi et je serai ton compagnon pour cette aventure. Dis-moi quand tu es prêt à démarrer.</p>
+        <button class="red-primary" type="button" aria-controls="red-choices" aria-expanded="false">Start now <span aria-hidden="true">→</span></button>
+        <nav id="red-choices" aria-label="Choisir la suite" hidden>
+          <a class="red-primary" href="roue-x.html#profil/aventure">Recommencer le profil</a>
+          <a href="index.html">Retourner au menu principal</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

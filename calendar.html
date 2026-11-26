@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Calendrier des missions — THE PROTOCOL</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="protocol-header.css?v=aventure-3">
+  <link rel="stylesheet" href="calendar-game.css?v=unlock-1">
+  <script src="protocol-brand.js?v=flottant-1" defer></script>
+  <script src="hungarian.js?v=commun-3" defer></script>
+  <script src="preferences.js?v=aventure-3" defer></script>
+  <script src="site-navigation.js?v=aventure-3" defer></script>
+  <script src="lumi-character.js" defer></script>
+  <script src="roue-x-game.js?v=aventure-3" defer></script>
+  <script src="unlock-store.js" defer></script>
+  <script src="calendar-game.js?v=unlock-1" defer></script>
+</head>
+<body class="mission-calendar">
+  <main class="calendar-game" data-no-translate>
+    <header class="calendar-game-intro">
+      <div><h1>Calendrier des missions</h1><p>Une petite action, une case à cocher.</p></div>
+      <div class="calendar-mascot" aria-hidden="true"></div>
+    </header>
+
+    <div class="calendar-game-layout">
+      <section class="calendar-panel calendar-board" aria-labelledby="calendar-month">
+        <div class="calendar-toolbar">
+          <button type="button" data-month="-1" aria-label="Mois précédent">‹</button>
+          <h2 id="calendar-month" aria-live="polite"></h2>
+          <button type="button" data-month="1" aria-label="Mois suivant">›</button>
+        </div>
+        <div class="calendar-weekdays" aria-hidden="true"></div>
+        <ol class="calendar-grid" aria-label="Jours du mois"></ol>
+        <div class="calendar-summary"><button type="button" data-month="today">Aujourd’hui</button><p data-month-score></p></div>
+        <p class="calendar-plan-summary" hidden></p>
+      </section>
+      <div class="calendar-side">
+        <section class="calendar-panel" aria-labelledby="calendar-mission">
+          <h2 id="calendar-mission">Ta mission du jour</h2>
+          <form id="calendar-mission-form">
+            <label for="calendar-action">Quelle petite action as-tu faite ?</label>
+            <input id="calendar-action" name="mission" maxlength="100" placeholder="Ex. Marcher dix minutes" required>
+            <button class="calendar-primary" type="submit">Valider ma mission</button>
+          </form>
+          <div id="calendar-done" hidden>
+            <p><strong data-mission-copy></strong></p><p data-mission-points></p>
+            <button type="button" id="calendar-undo">Annuler la validation</button>
+          </div>
+          <p class="calendar-status" role="status"></p>
+        </section>
+        <section class="calendar-panel calendar-rule-card" aria-labelledby="calendar-game-rules">
+          <h2 id="calendar-game-rules">Les règles du jeu</h2>
+          <ol>
+            <li>Choisis une petite action à ta portée.</li>
+            <li>Une fois faite, valide la mission pour cocher la case du jour.</li>
+            <li>Une validation par jour rapporte jusqu’à 5 XP. Tu peux reprendre quand tu veux.</li>
+          </ol>
+          <a href="roue-x.html#recompenses/regles">👑 Toutes les règles avec Lumi →</a><br><a href="jouer.html#carte">Ouvrir ma carte UNLOCK You →</a>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
