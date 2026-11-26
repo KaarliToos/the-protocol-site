@@ -1,8 +1,10 @@
+const route = path => new URL(path, import.meta.url).pathname;
+
 export const routes = {
-  home: "/sleep-saver/", breathing: "/sleep-saver/respiration/", body: "/sleep-saver/body-scan/",
-  thought: "/sleep-saver/thought/", observe: "/sleep-saver/thought-observe/", imagination: "/sleep-saver/imagination/",
-  check: "/sleep-saver/check/", goodnight: "/sleep-saver/goodnight/", reset: "/sleep-saver/reset/",
-  science: "/sleep-saver/science/", benefits: "/sleep-saver/benefits/", test: "/sleep-saver/test/", images: "/sleep-saver/images/"
+  home: route("./"), breathing: route("respiration/"), body: route("body-scan/"),
+  thought: route("thought/"), observe: route("thought-observe/"), imagination: route("imagination/"),
+  check: route("check/"), goodnight: route("goodnight/"), reset: route("reset/"),
+  science: route("science/"), benefits: route("benefits/"), test: route("test/"), images: route("images/")
 };
 
 export const Brand = ({quiet=false}={}) => `<a class="brand ${quiet?'brand--quiet':''}" data-link href="${routes.home}" aria-label="THE PROTOCOL, accueil"><span class="brand__mark">∞</span><span><b>THE PROTOCOL</b><small>Unlock You</small></span></a>`;

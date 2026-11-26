@@ -1,17 +1,19 @@
-const CACHE = "sleep-saver-v6";
+const ROOT = self.registration.scope;
+const PREFIX = 'copy20261120-sleep-saver:' + ROOT + ':';
+const CACHE = PREFIX + '7';
 const CORE = [
-  "/sleep-saver/",
-  "/protocol-header.css?v=aventure-3",
-  "/protocol-brand.js?v=flottant-1",
-  "/hungarian.js?v=commun-3",
-  "/preferences.js?v=aventure-3",
-  "/site-navigation.js?v=aventure-3",
-  "/sleep-saver/styles.css?v=3",
-  "/sleep-saver/app.js?v=3",
-  "/sleep-saver/components.js",
-  "/sleep-saver/screens.js",
-  "/sleep-saver/icon.svg",
-  "/sleep-saver/manifest.webmanifest"
+  ROOT,
+  new URL("../protocol-header.css?v=aventure-3", ROOT).href,
+  new URL("../protocol-brand.js?v=flottant-1", ROOT).href,
+  new URL("../hungarian.js?v=commun-3", ROOT).href,
+  new URL("../preferences.js?v=aventure-3", ROOT).href,
+  new URL("../site-navigation.js?v=aventure-3", ROOT).href,
+  new URL("styles.css?v=3", ROOT).href,
+  new URL("app.js?v=4", ROOT).href,
+  new URL("components.js", ROOT).href,
+  new URL("screens.js", ROOT).href,
+  new URL("icon.svg", ROOT).href,
+  new URL("manifest.webmanifest", ROOT).href
 ];
 
 self.addEventListener("install", event => {
@@ -19,7 +21,7 @@ self.addEventListener("install", event => {
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith(PREFIX) && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener("fetch", event => {
@@ -27,10 +29,12 @@ self.addEventListener("fetch", event => {
   event.respondWith(
     fetch(event.request)
       .then(response => {
-        const copy = response.clone();
-        caches.open(CACHE).then(cache => cache.put(event.request, copy));
+        if (response.ok && response.status !== 206) {
+          const copy = response.clone();
+          event.waitUntil(caches.open(CACHE).then(cache => cache.put(event.request, copy)).catch(() => {}));
+        }
         return response;
       })
-      .catch(() => caches.match(event.request).then(hit => hit || caches.match("/sleep-saver/")))
+      .catch(() => caches.open(CACHE).then(cache => cache.match(event.request).then(hit => hit || (event.request.mode === "navigate" ? cache.match(ROOT) : Response.error()))))
   );
 });
